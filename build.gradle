@@ -1,36 +1,43 @@
+// Anatawa12's build script boilerplate
 buildscript {
     repositories {
         mavenCentral()
+
         maven {
             name = "forge"
-            url = "http://files.minecraftforge.net/maven"
+            url = "https://maven.minecraftforge.net/"
         }
+
         maven {
             name = "sonatype"
             url = "https://oss.sonatype.org/content/repositories/snapshots/"
         }
     }
+
     dependencies {
-        classpath 'net.minecraftforge.gradle:ForgeGradle:1.2-SNAPSHOT'
+        classpath ('com.anatawa12.forge:ForgeGradle:1.2-1.1.+') {
+            changing = true
+        }
     }
 }
 
 apply plugin: 'forge'
 
-version = "2.6"
-group= "com.hrudyplayz.mcinstanceloader" // http://maven.apache.org/guides/mini/guide-naming-conventions.html
+// Project properties
+version = "2.8"
+group= "com.hrudyplayz.mcinstanceloader"
 archivesBaseName = "mcinstanceloader"
 
+// Current forge version and run directory
 minecraft {
     version = "1.7.10-10.13.4.1614-1.7.10"
     runDir = "minecraft"
 }
 
-sourceCompatibility = targetCompatibility = '1.8' // Need this here so eclipse task generates correctly.
-compileJava {
-    sourceCompatibility = targetCompatibility = '1.8'
-}
+// Target JRE version
+sourceCompatibility = targetCompatibility = 1.8
 
+// Project dependencies
 dependencies {
     // you may put jars on which you depend on in ./libs
     // or you may define them like so..
@@ -47,22 +54,23 @@ dependencies {
 
 }
 
+// Task done on each version change
 processResources {
-    // this will ensure that this task is redone when the versions change.
     inputs.property "version", project.version
     inputs.property "mcversion", project.minecraft.version
 
-    // replace stuff in mcmod.info, nothing else
-    from(sourceSets.main.resources.srcDirs) {
-        include 'mcmod.info'
-                
-        // replace version and mcversion
+    // Replace values in the mcmod.info.
+    filesMatching('mcmod.info') {
         expand 'version':project.version, 'mcversion':project.minecraft.version
     }
-        
-    // copy everything else, thats not the mcmod.info
-    from(sourceSets.main.resources.srcDirs) {
-        exclude 'mcmod.info'
+}
+
+// Forces to use a correct LWJGL version, so as to avoid having the screen set to 60hz on X11.
+configurations.all {
+    resolutionStrategy {
+        force 'org.lwjgl.lwjgl:lwjgl:2.9.4-nightly-20150209'
+        force 'org.lwjgl.lwjgl:lwjgl-platform:2.9.4-nightly-20150209'
+        force 'org.lwjgl.lwjgl:lwjgl_util:2.9.4-nightly-20150209'
     }
 }
 

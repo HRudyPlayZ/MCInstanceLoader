@@ -25,8 +25,9 @@ An helper class to download files from the internet.
 public class WebHelper {
 
     // Defines the client properties, uses Twitch UserAgents to make every website work correctly as they should.
-    public static String USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) twitch-desktop-electron-platform/1.0.0 Chrome/73.0.3683.121 Electron/5.0.12 Safari/537.36 desklight/8.51.0";
-    public static String REFERER = "https://www.google.com";
+    public static final String USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) twitch-desktop-electron-platform/1.0.0 Chrome/73.0.3683.121 Electron/5.0.12 Safari/537.36 desklight/8.51.0";
+    public static final String ACCEPTS = "application/vnd.github.v3.raw, */*";
+    public static final String REFERER = "https://www.google.com";
 
     private static final SSLSocketFactory DEFAULT_HTTPS_CERTIFICATES = HttpsURLConnection.getDefaultSSLSocketFactory();
 
@@ -72,6 +73,7 @@ public class WebHelper {
             connection.setConnectTimeout(Config.connectionTimeout * 1000);
 
             // Request properties
+            connection.setRequestProperty("Accept", ACCEPTS);
             connection.setRequestProperty("User-Agent", USER_AGENT);
             connection.setRequestProperty("Referer", REFERER);
 
