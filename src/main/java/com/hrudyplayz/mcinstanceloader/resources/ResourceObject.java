@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import org.lwjgl.Sys;
 import java.io.File;
 import java.io.IOException;
+import java.net.URI;
 import java.net.URLEncoder;
 import java.util.concurrent.TimeUnit;
 
@@ -262,9 +263,11 @@ public class ResourceObject {
 
         if (this.sourceFileName != null && this.fileId != null) {
             try {
-                this.url = "https://media.forgecdn.net/files/" + Integer.parseInt(this.fileId.substring(0, 4)) + "/" + Integer.parseInt(this.fileId.substring(4)) + "/" + URLEncoder.encode(this.sourceFileName, "UTF-8");
+                this.url = "https://edge.forgecdn.net/files/" + Integer.parseInt(this.fileId.substring(0, 4)) + "/" + Integer.parseInt(this.fileId.substring(4)) + "/" + new URI(this.sourceFileName).toASCIIString();
             }
             catch (Exception ignore) {}
+
+            LogHelper.info("Tried to guess URL");
 
             return WebHelper.downloadFile(this.url, this.destination);
         }

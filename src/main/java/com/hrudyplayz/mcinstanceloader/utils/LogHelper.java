@@ -23,7 +23,7 @@ public class LogHelper {
      */
     public static void log(Level level, Object object) {
         appendToLog(level, object, false);
-        FMLLog.log(ModProperties.NAME, level, String.valueOf(object));
+        FMLLog.log(ModProperties.NAME, level, "%s", String.valueOf(object));
     }
 
 

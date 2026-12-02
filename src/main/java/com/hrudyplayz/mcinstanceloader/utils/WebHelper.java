@@ -24,10 +24,9 @@ An helper class to download files from the internet.
 @SuppressWarnings("unused")
 public class WebHelper {
 
-    // Defines the client properties, uses Twitch UserAgents to make every website work correctly as they should.
-    public static final String USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) twitch-desktop-electron-platform/1.0.0 Chrome/73.0.3683.121 Electron/5.0.12 Safari/537.36 desklight/8.51.0";
+    // Web client properties
     public static final String ACCEPTS = "application/vnd.github.v3.raw, */*";
-    public static final String REFERER = "https://www.google.com";
+    public static final String REFERER = "";
 
     private static final SSLSocketFactory DEFAULT_HTTPS_CERTIFICATES = HttpsURLConnection.getDefaultSSLSocketFactory();
 
@@ -74,19 +73,26 @@ public class WebHelper {
 
             // Request properties
             connection.setRequestProperty("Accept", ACCEPTS);
-            connection.setRequestProperty("User-Agent", USER_AGENT);
             connection.setRequestProperty("Referer", REFERER);
 
-            if (!Config.curseforgeAPIKey.isEmpty()) connection.setRequestProperty("x-api-key", Config.curseforgeAPIKey);
+            String userAgent = Config.defaultUserAgent;
+            if (fileURL.contains("forgecdn.net")) {
+                userAgent = Config.curseforgeUserAgent;
+
+                if (!Config.curseforgeAPIKey.isEmpty()) connection.setRequestProperty("x-api-key", Config.curseforgeAPIKey);
+            }
+            else if (fileURL.contains("modrinth.com")) userAgent = Config.modrinthUserAgent;
+
+            connection.setRequestProperty("User-Agent", userAgent);
 
             // If the response didn't an HTTP 200 (OK) response code, it failed.
             int responseCode = connection.getResponseCode();
             if (responseCode != HttpURLConnection.HTTP_OK) {
                 if (retryCount < Config.maxAmountOfDownloadRetries) {
-                    LogHelper.info("The website returned an HTTP " + responseCode + " error status, trying again...");
+                    LogHelper.info("The website returned an HTTP " + responseCode + " error status (" + connection.getResponseMessage() + "). Trying again...");
 
                     try {
-                        TimeUnit.MILLISECONDS.sleep(1000);
+                        TimeUnit.MILLISECONDS.sleep(250);
                     }
                     catch (InterruptedException ignore) {}
 
@@ -112,7 +118,7 @@ public class WebHelper {
                 toggleHTTPSCertificateChecks(false);
 
                 try {
-                    TimeUnit.MILLISECONDS.sleep(1000);
+                    TimeUnit.MILLISECONDS.sleep(250);
                 }
                 catch (InterruptedException ignore) {}
 
@@ -129,7 +135,7 @@ public class WebHelper {
                 LogHelper.info("An error occurred while downloading the file, trying again...");
 
                 try {
-                    TimeUnit.MILLISECONDS.sleep(1000);
+                    TimeUnit.MILLISECONDS.sleep(250);
                 }
                 catch (InterruptedException ignore) {}
 

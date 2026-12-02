@@ -28,6 +28,10 @@ public class Config {
     public static String curseforgeURL;
     public static String curseforgeAPIKey;
 
+    public static String curseforgeUserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 (MCInstanceLoader, contact HRudyPlayZ on Discord)";
+    public static String modrinthUserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 (MCInstanceLoader, contact HRudyPlayZ on Discord)";
+    public static String defaultUserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+
     public static int closeGameTimer;
     public static int amountOfDisplayedErrors;
     public static String[] successMessage;
@@ -63,10 +67,14 @@ public class Config {
 
         connectionTimeout = config.getInt("Web connection timeout", CATEGORY_BEHAVIOR, 100, 0, Integer.MAX_VALUE, "The amount of seconds the mod will wait to receive a response for downloads. Zero for no timeout at all (not recommended).");
 
-        curseforgeURL = config.getString("CFCore proxy URL", CATEGORY_BEHAVIOR, "http://api-pocket.com/", "The URL to use for the CFCore API. Any proxy works. Leave blank to use the official CFCore one. Defaults to a simple proxy.");
-        if (curseforgeURL.trim().isEmpty()) curseforgeURL = "https://api.curseforge.com/";
+        curseforgeURL = config.getString("CFCore proxy URL", CATEGORY_BEHAVIOR, "http://api-pocket.com", "The URL to use for the CFCore API. Any proxy works. Leave blank to use the official CFCore one. Defaults to a simple user-friendly proxy.");
+        if (curseforgeURL.trim().isEmpty()) curseforgeURL = "https://api.curseforge.com";
 
-        curseforgeAPIKey = config.getString("CFCore API key", CATEGORY_BEHAVIOR, "", "The API key to use if you use the official Curseforge API.");
+        curseforgeAPIKey = config.getString("CFCore API key", CATEGORY_BEHAVIOR, "", "The API key to use if you use the official Curseforge API address, or a proxy that transmits it.");
+
+        curseforgeUserAgent = config.getString("Web useragent for Curseforge", CATEGORY_BEHAVIOR, curseforgeUserAgent, "The web client useragent to use specifically for requests targeting Curseforge. Only change if there's an issue with the default one.");
+        modrinthUserAgent = config.getString("Web useragent for Modrinth", CATEGORY_BEHAVIOR, modrinthUserAgent, "The web client useragent to use specifically for requests targeting Modrinth. Only change if there's an issue with the default one.");
+        defaultUserAgent = config.getString("Web useragent for other websites", CATEGORY_BEHAVIOR, defaultUserAgent, "The web client useragent to use by default in web requests. Only change if there's an issue with the default one.");
 
         closeGameTimer = config.getInt("Close game timer",CATEGORY_GUI, 10, 0, Integer.MAX_VALUE, "Delay before automatically closing the game on the success/fail screen. Set to 0 to disable.");
         amountOfDisplayedErrors = config.getInt("Maximum amount of displayed errors", CATEGORY_GUI, 5, 0, 64, "Maximum number of errors that can be displayed on the error screen at once.");
