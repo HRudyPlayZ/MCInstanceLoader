@@ -267,8 +267,6 @@ public class ResourceObject {
             }
             catch (Exception ignore) {}
 
-            LogHelper.info("Tried to guess URL");
-
             return WebHelper.downloadFile(this.url, this.destination);
         }
 
