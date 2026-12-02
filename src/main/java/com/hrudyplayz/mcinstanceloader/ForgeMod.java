@@ -6,7 +6,7 @@ import com.hrudyplayz.mcinstanceloader.utils.LogHelper;
 import org.apache.logging.log4j.Level;
 
 
-@Mod(modid = ModProperties.MODID, name = ModProperties.NAME, version = ModProperties.VERSION)
+@Mod(modid = ModProperties.MODID, name = ModProperties.NAME, version = ModProperties.VERSION, acceptableRemoteVersions = "*")
 public class ForgeMod {
 
 	@Mod.EventHandler
